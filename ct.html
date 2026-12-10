@@ -30,7 +30,7 @@ These three rules form a simple programming language, which is named <b>CT</b> a
 function runctprog() {
     document.getElementById("output").innerHTML = "";
     function firstalphanum(x) {
-        const alphanumeric = /^[\p{L}\p{N}]*$/u;
+        const alphanumeric = /^[0-9A-Za-z]*$/u;
         for (const t of x) {
             if (t.match(alphanumeric)) {
                 return t;
@@ -52,11 +52,13 @@ function runctprog() {
     let p = document.getElementById("prog").value;
     let d = document.getElementById("data").value;
     let t = 0;
+    let k = "";
     while (!isspace(d) && t != 250) {
         d = ct(d, p[t % p.length]);
-        document.getElementById("output").innerHTML += (d + "<br>").replace(/ /gi, "&ensp;");
+        k += (d + "<br>").replace(/ /gi, "&ensp;");
         t += 1;
     }
+    document.getElementById("output").innerHTML = k;
 }
 </script>
 </body>
