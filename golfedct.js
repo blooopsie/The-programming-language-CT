@@ -1,0 +1,1 @@
+const falphanum=x=>{for (const t of x){if (t.match(/^[0-9A-Za-z]*$/u)){return t;}}};const ct=(d,cmd)=>if (cmd==";"){return d.replace(falphanum(d), " ");}else if("01".includes(cmd)&&falphanum(d)==="1"){return d+cmd;}else{return d;}};let p=prompt();let d=prompt();let t=0;while(d.trim().length!==0){console.log(d = ct(d, p[t % p.length]));t+=1;}
