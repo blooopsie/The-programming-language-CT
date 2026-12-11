@@ -37,9 +37,6 @@ function firstdigit(x) {
         }
     }
 }
-function isspace(x) {
-    return x.trim().length === 0;
-}
 function ct(d, cmd) {
     if (cmd == ";") {
         return d.replace(firstdigit(d), " ");
@@ -52,7 +49,7 @@ function ct(d, cmd) {
 let p = prompt();
 let d = prompt();
 let t = 0;
-while (!isspace(d)) {
+while (d.trim().length !== 0;) {
     console.log(d = ct(d, p[t % p.length]));
     t += 1;
 }
