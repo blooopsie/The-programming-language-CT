@@ -30,17 +30,17 @@ Datastring: 110
         0
         0
 */
-function firstdigit(x) {
+function falphanum(x) {
     for (const t of x) {
-        if ("0123456789".includes(t)) {
+        if (t.match(/^[0-9A-Za-z]*$/u)) {
             return t;
         }
     }
 }
 function ct(d, cmd) {
     if (cmd == ";") {
-        return d.replace(firstdigit(d), " ");
-    } else if ("01".includes(cmd) && firstdigit(d) === "1") {
+        return d.replace(falphanum(d), " ");
+    } else if ("01".includes(cmd) && falphanum(d) === "1") {
         return d + cmd;
     } else {
         return d;
