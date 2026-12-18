@@ -40,12 +40,9 @@ function runctprog() {
             }
         }
     }
-    function isspace(x) {
-        return x.trim().length === 0;
-    }
     function ct(d, cmd) {
         if (cmd == ";") {
-            return d.replace(firstalphanum(d), " ");
+            return d.replace(firstalphanum(d), "&ensp;");
         } else if ("01".includes(cmd) && firstalphanum(d) === "1") {
             return d + cmd;
         } else {
@@ -56,13 +53,14 @@ function runctprog() {
     let d = document.getElementById("data").value;
     let t = 0;
     let k = "";
-    while (!isspace(d) && t != 250) {
+    while (d.trim().length !== 0; && t != 250) {
         d = ct(d, p[t % p.length]);
-        k += (d + "<br>").replace(/ /gi, "&ensp;");
+        k += d + "<br>";
         t += 1;
     }
     document.getElementById("output").innerHTML = k;
 }
 </script>
+<a href="https://1and0nlycordershippr.neocities.org/">Back to Main Page</a>
 </body>
 </html>
